@@ -1,24 +1,49 @@
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let currentFilter = "all";
 
 function saveTasks() {
+
   localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function getFilteredTasks() {
+  if (currentFilter === "active") return tasks.filter((t) => !t.completed);
+  if (currentFilter === "completed") return tasks.filter((t) => t.completed);
+  return tasks;
 }
 
 function renderTasks() {
   let list = document.getElementById("taskList");
   let emptyState = document.getElementById("emptyState");
+  let countEl = document.getElementById("taskCount");
+
+  let filteredTasks = getFilteredTasks();
 
   list.innerHTML = "";
+
+  let activeCount = tasks.filter((t) => !t.completed).length;
+  countEl.textContent = `${activeCount} task${activeCount === 1 ? "" : "s"} left`;
 
   if (tasks.length === 0) {
     emptyState.style.display = "block";
     return;
   }
 
+  if (filteredTasks.length === 0) {
+    emptyState.style.display = "block";
+    emptyState.textContent =
+      currentFilter === "completed" ? "No completed tasks yet." : "No active tasks yet.";
+    return;
+  }
+
   emptyState.style.display = "none";
+  emptyState.textContent = "No tasks yet. Add one above ✨";
 
   tasks.forEach((task, index) => {
+    if (!filteredTasks.includes(task)) return;
+
     let li = document.createElement("li");
+
     if (task.completed) li.classList.add("completed");
 
     li.innerHTML = `
@@ -37,7 +62,18 @@ function renderTasks() {
   });
 }
 
+function setFilter(filter) {
+  currentFilter = filter;
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.filter === filter);
+  });
+
+  renderTasks();
+}
+
 function syncAddButton() {
+
   let input = document.getElementById("taskInput");
   let addBtn = document.getElementById("addBtn");
   let text = input.value.trim();
