@@ -79,12 +79,16 @@ h1 {
   color: #0f766e;
 }
 
-.task-count {
+.task-count-row {
   margin: 4px 0 10px;
+}
+
+.task-count {
   text-align: center;
   color: var(--muted);
   font-weight: 700;
 }
+
 
 
 input {

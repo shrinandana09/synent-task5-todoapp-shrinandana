@@ -22,7 +22,8 @@ function renderTasks() {
   list.innerHTML = "";
 
   let activeCount = tasks.filter((t) => !t.completed).length;
-  countEl.textContent = `${activeCount} task${activeCount === 1 ? "" : "s"} left`;
+  countEl.textContent = `${activeCount} task${activeCount === 1 ? "" : "s"} left • filter: ${currentFilter}`;
+
 
   if (tasks.length === 0) {
     emptyState.style.display = "block";
