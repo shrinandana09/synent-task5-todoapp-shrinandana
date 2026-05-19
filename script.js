@@ -11,7 +11,10 @@ function getFilteredTasks() {
   if (currentFilter === "completed") return tasks.filter((t) => t.completed);
   return tasks;
 }
-
+if (text === "") {
+  alert("Please enter a task");
+  return;
+}
 function renderTasks() {
   let list = document.getElementById("taskList");
   let emptyState = document.getElementById("emptyState");
