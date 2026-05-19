@@ -84,7 +84,12 @@ document.addEventListener("DOMContentLoaded", () => {
   input.addEventListener("input", () => syncAddButton());
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") addTask();
+    if (e.key === "Escape") {
+      input.value = "";
+      syncAddButton();
+    }
   });
 });
+
 
 
