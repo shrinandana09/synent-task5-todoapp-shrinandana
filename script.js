@@ -99,10 +99,15 @@ function addTask() {
 
 
 function deleteTask(index) {
+  let task = tasks[index];
+  let ok = confirm(`Delete task: "${task.text}"?`);
+  if (!ok) return;
+
   tasks.splice(index, 1);
   saveTasks();
   renderTasks();
 }
+
 
 function toggleTask(index) {
   tasks[index].completed = !tasks[index].completed;
