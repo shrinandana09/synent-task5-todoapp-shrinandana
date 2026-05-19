@@ -37,6 +37,13 @@ function renderTasks() {
   });
 }
 
+function syncAddButton() {
+  let input = document.getElementById("taskInput");
+  let addBtn = document.getElementById("addBtn");
+  let text = input.value.trim();
+  addBtn.disabled = text === "";
+}
+
 function addTask() {
   let input = document.getElementById("taskInput");
   let text = input.value.trim();
@@ -48,7 +55,11 @@ function addTask() {
 
   saveTasks();
   renderTasks();
+
+  input.focus();
+  syncAddButton();
 }
+
 
 function deleteTask(index) {
   tasks.splice(index, 1);
@@ -66,15 +77,14 @@ function toggleTask(index) {
 document.addEventListener("DOMContentLoaded", () => {
   let input = document.getElementById("taskInput");
   renderTasks();
+
+  syncAddButton();
+  input.focus();
+
+  input.addEventListener("input", () => syncAddButton());
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") addTask();
   });
 });
 
-// Fallback if DOMContentLoaded already fired
-if (document.readyState === "loading") {
-  // do nothing; DOMContentLoaded handler will run
-} else {
-  renderTasks();
-}
 
